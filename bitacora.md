@@ -95,3 +95,32 @@ Porque en una lista simplemente enlazada cada nodo solo sabe cuál es el `siguie
 | Acceder a la atención número k | O(n) | O(1) | En la lista toca avanzar nodo por nodo; el arreglo salta directo por índice. |
 | Buscar | O(n) | O(n) | En ambas toca revisar elemento por elemento hasta encontrarlo. |
 | Eliminar la primera | O(1) | O(n) | La lista solo mueve `cabeza` al siguiente; el arreglo debe correr todo a la izquierda. |
+
+
+---
+
+## Cola (FIFO) con nodos
+
+### Dibujo de la cola (Lola, Toby y Mía)
+
+**Después de encolar a Lola, Toby y Mía:**
+```text
+frente                                         final
+  │                                              │
+  ▼                                              ▼
+[Lola] ──────────────► [Toby] ──────────────► [Mía] ──► null
+ 
+``` 
+
+### Complejidad: `Cola` (nodos) vs Arreglo (`push` / `shift`)
+
+| Operación | `Cola` (nodos) | Arreglo (`push` / `shift`) | ¿Por qué? (explicación sencilla) |
+| :--- | :---: | :---: | :--- |
+| Encolar | `O(1)` | `O(1)` | La cola usa `final` directo; el arreglo agrega al final con `push`. |
+| Desencolar | `O(1)` | `O(n)` | La cola solo mueve `frente`; el arreglo tiene que correr todos los demás elementos hacia la izquierda en cada `shift()`. |
+| Ver frente | `O(1)` | `O(1)` | Ambos miran el primer elemento directamente. |
+| Saber si está vacía | `O(1)` | `O(1)` | Solo revisan si la cantidad o `length` es `0`. |
+| Tamaño | `O(1)` | `O(1)` | Leen directamente la propiedad (`cantidad` o `length`). |
+
+### ¿Por qué hay tanta diferencia en 100.000 turnos?
+Con `Cola`, desencolar siempre cuesta 1 paso (`frente = frente.siguiente`), así que 100.000 turnos se resuelven muy rápido (`O(n)` en total). Con el arreglo, cada `shift()` quita el primero y obliga a mover todos los elementos restantes una posición a la izquierda; al hacerlo 100.000 veces se convierte en `O(n²)`, por eso tarda muchísimo más.
