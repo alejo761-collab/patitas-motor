@@ -168,3 +168,15 @@ Se construyó `Pila` con `Nodo` para reutilizar la misma clase del proyecto y as
 | 6 | `rehacer` | `[A, B]` | `[+A, +B]` | `[-A]` |
 | 7 | `agregar C` | `[A, B, C]` | `[+A, +B, +C]` | `[]` *(se vacía)* |
 | 8 | `rehacer` | `[A, B, C]` | `[+A, +B, +C]` | `[]` *(no hace nada)* |
+
+
+
+---
+
+## Resumen de estructuras del motor (v0.2)
+
+| Estructura | Principio | Uso en Patitas Motor | Operaciones principales y complejidad |
+| :--- | :---: | :--- | :--- |
+| `ListaEnlazada` | Secuencial | Guardar el historial clínico de cada mascota. | `agregarAlFinal` `O(1)`, `agregarAlInicio` `O(1)`, `buscar` `O(n)`, `insertarDespuesDe` `O(n)`, `eliminar` `O(n)`, `recorrer` `O(n)`. |
+| `Cola` | FIFO | Gestionar las filas de espera en recepción (urgencias y generales). | `encolar` `O(1)`, `desencolar` `O(1)`, `verFrente` `O(1)`, `estaVacia` `O(1)`, `tamanio` `O(1)`. |
+| `Pila` | LIFO | Soportar deshacer y rehacer en `Editor` sobre los historiales. | `apilar` `O(1)`, `desapilar` `O(1)`, `verTope` `O(1)`, `estaVacia` `O(1)`, `tamanio` `O(1)`. |
