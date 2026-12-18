@@ -54,3 +54,44 @@ cabeza
 | `aArreglo()` | O(n) | Recorre toda la lista para armar el arreglo. |
 | `estaVacia()` | O(1) | Revisa si `this.tamanio === 0`. |
 | `obtenerTamanio()` | O(1) | Retorna `this.tamanio`. |
+
+
+---
+
+## Eliminación, búsqueda e inserción después de un nodo
+
+### Dibujos de los 3 casos para eliminar
+1. **Eliminar la cabeza**
+   `cabeza -> [A] -> [B] -> [C]`  ==>  `cabeza -> [B] -> [C]`
+   (Si solo había un nodo, `cabeza` y `cola` quedan en `null`.)
+
+2. **Eliminar un nodo del medio**
+   `cabeza -> [A] -> [B] -> [C]`  ==>  `cabeza -> [A] -> [C]`
+   (El nodo `anterior` apunta directo al que iba después de `actual`.)
+
+3. **Eliminar la cola**
+   `cabeza -> [A] -> [B] -> [C] <- cola`  ==>  `cabeza -> [A] -> [B] <- cola`
+   (El nodo anterior pasa a tener `siguiente = null` y se vuelve la nueva `cola`.)
+
+### Complejidad de las operaciones nuevas
+| Método | Complejidad | Por qué (sencillo) |
+| :--- | :---: | :--- |
+| `buscar(condicion)` | O(n) | Revisa nodo por nodo hasta encontrar el primero que cumpla. |
+| `insertarDespuesDe(condicion, dato)` | O(n) | Primero busca el nodo; pegar el nuevo nodo toma un paso. |
+| `eliminar(condicion)` | O(n) | Avanza con `anterior` y `actual` hasta dar con el nodo a quitar. |
+
+### ¿Por qué eliminar la cola requiere recorrer la lista?
+Porque en una lista simplemente enlazada cada nodo solo sabe cuál es el `siguiente`, no cuál es el `anterior`. Si borras la cola, necesitas dejar al nodo de atrás con `siguiente = null` y mover `cola` ahí; como no puedes ir hacia atrás desde `cola`, tienes que empezar desde `cabeza`.
+
+
+---
+
+## Comparación: ListaEnlazada vs Arreglo
+
+| Operación | ListaEnlazada | Arreglo | ¿Por qué? (sencillo) |
+| :--- | :---: | :---: | :--- |
+| Agregar al final | O(1) | O(1) | La lista usa `cola` directo; el arreglo agrega al final (`push`). |
+| Agregar al inicio | O(1) | O(n) | La lista solo mueve `cabeza`; el arreglo tiene que correr todos los elementos. |
+| Acceder a la atención número k | O(n) | O(1) | En la lista toca avanzar nodo por nodo; el arreglo salta directo por índice. |
+| Buscar | O(n) | O(n) | En ambas toca revisar elemento por elemento hasta encontrarlo. |
+| Eliminar la primera | O(1) | O(n) | La lista solo mueve `cabeza` al siguiente; el arreglo debe correr todo a la izquierda. |
