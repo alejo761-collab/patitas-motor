@@ -150,3 +150,21 @@ Con `Cola`, desencolar siempre cuesta 1 paso (`frente = frente.siguiente`), así
 
 ### Comparación con el programa
 - Coincide exactamente con la salida de `node src/simulacion.js`: ninguna mascota se atiende antes de llegar, todas las urgencias que ya llegaron pasan antes que las generales y se respeta el orden FIFO dentro de cada cola.
+
+## Pila (LIFO) y Editor con deshacer / rehacer
+
+### ¿Por qué construimos `Pila` con nodos?
+Se construyó `Pila` con `Nodo` para reutilizar la misma clase del proyecto y asegurar que `apilar`, `desapilar`, `verTope`, `estaVacia` y `tamanio` sean siempre `O(1)` moviendo solo la referencia `this.tope`.
+
+### Traza de los 8 pasos
+
+| Paso | Acción | Historial de Lola | `pilaDeshacer` (fondo → tope) | `pilaRehacer` (fondo → tope) |
+| :---: | :--- | :--- | :--- | :--- |
+| 1 | `agregar A` | `[A]` | `[+A]` | `[]` |
+| 2 | `agregar B` | `[A, B]` | `[+A, +B]` | `[]` |
+| 3 | `eliminar A` | `[B]` | `[+A, +B, -A]` | `[]` |
+| 4 | `deshacer` | `[B, A]` | `[+A, +B]` | `[-A]` |
+| 5 | `deshacer` | `[A]` | `[+A]` | `[-A, +B]` |
+| 6 | `rehacer` | `[A, B]` | `[+A, +B]` | `[-A]` |
+| 7 | `agregar C` | `[A, B, C]` | `[+A, +B, +C]` | `[]` *(se vacía)* |
+| 8 | `rehacer` | `[A, B, C]` | `[+A, +B, +C]` | `[]` *(no hace nada)* |
