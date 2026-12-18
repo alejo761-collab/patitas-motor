@@ -124,3 +124,29 @@ frente                                         final
 
 ### ¿Por qué hay tanta diferencia en 100.000 turnos?
 Con `Cola`, desencolar siempre cuesta 1 paso (`frente = frente.siguiente`), así que 100.000 turnos se resuelven muy rápido (`O(n)` en total). Con el arreglo, cada `shift()` quita el primero y obliga a mover todos los elementos restantes una posición a la izquierda; al hacerlo 100.000 veces se convierte en `O(n²)`, por eso tarda muchísimo más.
+
+
+
+
+---
+
+## Simulación de recepción con prioridad (Urgencias vs Generales)
+
+### Cálculo manual (cada atención dura 20 minutos)
+
+| Orden | Mascota | Tipo | Llegada | Inicio atención | Fin | Espera (min) |
+| :---: | :--- | :--- | :---: | :---: | :---: | :---: |
+| 1 | Toby | General | 8:00 | 8:00 | 8:20 | 0 |
+| 2 | Luna | Urgencia | 8:10 | 8:20 | 8:40 | 10 |
+| 3 | Kira | Urgencia | 8:25 | 8:40 | 9:00 | 15 |
+| 4 | Rocky | Urgencia | 9:00 | 9:00 | 9:20 | 0 |
+| 5 | Max | General | 8:05 | 9:20 | 9:40 | 75 |
+| 6 | Simón | General | 8:20 | 9:40 | 10:00 | 80 |
+| 7 | Nala | General | 8:40 | 10:00 | 10:20 | 80 |
+
+**Promedios esperados:**
+- Urgencias: `(10 + 15 + 0) / 3 = 8.33 min`
+- Generales: `(0 + 75 + 80 + 80) / 4 = 58.75 min`
+
+### Comparación con el programa
+- Coincide exactamente con la salida de `node src/simulacion.js`: ninguna mascota se atiende antes de llegar, todas las urgencias que ya llegaron pasan antes que las generales y se respeta el orden FIFO dentro de cada cola.
