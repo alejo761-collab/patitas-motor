@@ -214,3 +214,25 @@ Se construyó `Pila` con `Nodo` para reutilizar la misma clase del proyecto y as
    3. Sale  contarServicios("Limpieza dental")-> devuelve 1
    -> "Cirugías" suma: total = 2 + 1 = 3
 1. Sale  contarServicios("Cirugías")          -> devuelve 3
+
+```
+---
+
+## Búsquedas recursivas y paquetes con descuento
+
+### El error común: aplicar el descuento en cada llamada recursiva
+Si aplicamos el `10%` de descuento (`* 0.9`) dentro de la misma función recursiva en vez de separarlo al final, las subcategorías más profundas reciben el descuento **varias veces**.
+
+Con la categoría **Cirugías** (Esterilización: Gata `$280.000` + Perra `$350.000` = `$630.000`; Limpieza dental: `$150.000`):
+
+- **Correcto (descuento una sola vez al final):**
+  - Suma total: `$630.000 + $150.000 = $780.000`
+  - Con 10% de descuento: `$780.000 * 0.9 = $702.000`
+
+- **Incorrecto (descuento en cada llamada):**
+  - En `Esterilización`: `$630.000 * 0.9 = $567.000`
+  - En `Limpieza dental`: `$150.000 * 0.9 = $135.000`
+  - Al volver a `Cirugías` se vuelve a multiplicar por `0.9`:
+    `($567.000 + $135.000) * 0.9 = $702.000 * 0.9 = $631.800`
+
+Esto es incorrecto porque el descuento se aplicó dos veces (un 19% real en vez de 10%), cobrando `$70.200` menos de lo debido. Por eso se separa `sumarPrecios(categoria)` (recursiva) de `precioPaquete(categoria)` (solo aplica `* 0.9` una vez).

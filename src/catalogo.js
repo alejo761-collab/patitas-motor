@@ -88,6 +88,75 @@ function profundidad(categoria) {
   }
   return 1 + maxSub;
 }
+function buscarServicio(categoria, nombre) {
+  for (const servicio of categoria.servicios) {
+    if (servicio.nombre === nombre) {
+      return servicio;
+    }
+  }
+
+  for (const sub of categoria.subcategorias) {
+    const encontrado = buscarServicio(sub, nombre);
+    if (encontrado !== null) {
+      return encontrado; 
+    }
+  }
+
+  return null;
+}
+
+function rutaDeServicio(categoria, nombre) {
+  for (const servicio of categoria.servicios) {
+    if (servicio.nombre === nombre) {
+      return [categoria.nombre, servicio.nombre];
+    }
+  }
+
+  for (const sub of categoria.subcategorias) {
+    const rutaSub = rutaDeServicio(sub, nombre);
+    if (rutaSub !== null) {
+      return [categoria.nombre, ...rutaSub];
+    }
+  }
+
+  return null;
+}
+
+function sumarPrecios(categoria) {
+  let total = 0;
+
+  for (const servicio of categoria.servicios) {
+    total += servicio.precio;
+  }
+
+  for (const sub of categoria.subcategorias) {
+    total += sumarPrecios(sub);
+  }
+
+  return total;
+}
+
+function precioPaquete(categoria) {
+  const total = sumarPrecios(categoria);
+  return total * 0.9;
+}
+
+function serviciosEnRango(categoria, min, max) {
+  let resultado = [];
+
+  for (const servicio of categoria.servicios) {
+    if (servicio.precio >= min && servicio.precio <= max) {
+      resultado.push(servicio);
+    }
+  }
+
+  for (const sub of categoria.subcategorias) {
+    const enSub = serviciosEnRango(sub, min, max);
+    resultado = resultado.concat(enSub);
+  }
+
+  return resultado;
+}
 
 console.log("=== Catálogo de Patitas ===");
 listarCatalogo(catalogo);
@@ -96,3 +165,20 @@ console.log("Profundidad del catálogo:", profundidad(catalogo));
 
 const cirugias = catalogo.subcategorias.find((c) => c.nombre === "Cirugías");
 console.log("Servicios en Cirugías:", contarServicios(cirugias));
+
+console.log("\n=== Búsquedas recursivas ===");
+console.log("buscarServicio Rabia:", buscarServicio(catalogo, "Rabia"));
+console.log("buscarServicio Dermatología:", buscarServicio(catalogo, "Dermatología"));
+console.log("buscarServicio Peluquería:", buscarServicio(catalogo, "Peluquería"));
+
+console.log("\n=== Rutas ===");
+console.log("rutaDeServicio Gata:", rutaDeServicio(catalogo, "Gata"));
+console.log("rutaDeServicio Rabia:", rutaDeServicio(catalogo, "Rabia"));
+console.log("rutaDeServicio Dermatología:", rutaDeServicio(catalogo, "Dermatología"));
+console.log("rutaDeServicio Peluquería:", rutaDeServicio(catalogo, "Peluquería"));
+
+console.log("\n=== Paquete Cirugías ===");
+console.log("precioPaquete Cirugías:", precioPaquete(cirugias));
+
+console.log("\n=== Servicios entre $80.000 y $150.000 ===");
+console.log(serviciosEnRango(catalogo, 80000, 150000));
