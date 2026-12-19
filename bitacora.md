@@ -180,3 +180,37 @@ Se construyó `Pila` con `Nodo` para reutilizar la misma clase del proyecto y as
 | `ListaEnlazada` | Secuencial | Guardar el historial clínico de cada mascota. | `agregarAlFinal` `O(1)`, `agregarAlInicio` `O(1)`, `buscar` `O(n)`, `insertarDespuesDe` `O(n)`, `eliminar` `O(n)`, `recorrer` `O(n)`. |
 | `Cola` | FIFO | Gestionar las filas de espera en recepción (urgencias y generales). | `encolar` `O(1)`, `desencolar` `O(1)`, `verFrente` `O(1)`, `estaVacia` `O(1)`, `tamanio` `O(1)`. |
 | `Pila` | LIFO | Soportar deshacer y rehacer en `Editor` sobre los historiales. | `apilar` `O(1)`, `desapilar` `O(1)`, `verTope` `O(1)`, `estaVacia` `O(1)`, `tamanio` `O(1)`. |
+
+
+
+## Recursividad sobre el catálogo de servicios
+
+### Diseño de las 3 funciones recursivas
+
+1. **`contarServicios(categoria)`**
+   - **Caso base (implícito):** cuando `categoria.subcategorias` está vacío (`[]`), el ciclo `for...of` no entra y solo devuelve `categoria.servicios.length`.
+   - **Reducción:** llamar a `contarServicios(sub)` por cada subcategoría.
+   - **Combinación:** sumar los servicios propios de la categoría más lo que devuelva cada llamada recursiva.
+
+2. **`listarCatalogo(categoria, nivel = 0)`**
+   - **Caso base (implícito):** cuando `categoria.subcategorias` está vacío, solo imprime el nombre de la categoría y sus servicios, y termina.
+   - **Reducción:** llamar a `listarCatalogo(sub, nivel + 1)` por cada subcategoría.
+   - **Combinación:** la sangría (`"  ".repeat(nivel)`) acumula la jerarquía visualmente en consola al bajar de nivel.
+
+3. **`profundidad(categoria)`**
+   - **Caso base (implícito):** cuando no hay subcategorías, la profundidad máxima de los hijos queda en `0` y devuelve `1` (el nivel actual).
+   - **Reducción:** llamar a `profundidad(sub)` por cada subcategoría.
+   - **Combinación:** quedarse con el mayor valor devuelto por los hijos y sumarle `1` (`1 + maxSub`).
+
+### Traza de la pila de llamadas: `contarServicios(Cirugías)`
+
+```text
+1. Entra contarServicios("Cirugías")          -> total = 0 (no tiene servicios propios)
+   2. Entra contarServicios("Esterilización") -> total = 2 (Gata, Perra), sin subcategorías
+   2. Sale  contarServicios("Esterilización") -> devuelve 2
+   -> "Cirugías" suma: total = 0 + 2 = 2
+
+   3. Entra contarServicios("Limpieza dental")-> total = 1 (Con anestesia), sin subcategorías
+   3. Sale  contarServicios("Limpieza dental")-> devuelve 1
+   -> "Cirugías" suma: total = 2 + 1 = 3
+1. Sale  contarServicios("Cirugías")          -> devuelve 3
