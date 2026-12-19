@@ -1,5 +1,5 @@
-const Pila = require("./Pila");
-const ListaEnlazada = require("./listaEnlazada");
+const Pila = require("../estructuras/Pila");
+const ListaEnlazada = require("../estructuras/listaEnlazada");
 
 class Editor {
   constructor(registro) {

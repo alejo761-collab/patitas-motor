@@ -182,3 +182,15 @@ console.log("precioPaquete Cirugías:", precioPaquete(cirugias));
 
 console.log("\n=== Servicios entre $80.000 y $150.000 ===");
 console.log(serviciosEnRango(catalogo, 80000, 150000));
+
+
+module.exports = {
+  catalogo,
+  contarServicios,
+  listarCatalogo,
+  profundidad,
+  buscarServicio,
+  rutaDeServicio,
+  precioPaquete,
+  serviciosEnRango,
+};

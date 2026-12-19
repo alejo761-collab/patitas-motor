@@ -236,3 +236,56 @@ Con la categoría **Cirugías** (Esterilización: Gata `$280.000` + Perra `$350.
     `($567.000 + $135.000) * 0.9 = $702.000 * 0.9 = $631.800`
 
 Esto es incorrecto porque el descuento se aplicó dos veces (un 19% real en vez de 10%), cobrando `$70.200` menos de lo debido. Por eso se separa `sumarPrecios(categoria)` (recursiva) de `precioPaquete(categoria)` (solo aplica `* 0.9` una vez).
+
+
+---
+
+## Recursividad en `ListaEnlazada` vs versión iterativa
+
+### ¿Por qué `imprimirAlReves()` no necesita arreglos ni pilas?
+Porque primero llama a `imprimir(nodo.siguiente)` y deja el `console.log` **después** de la llamada recursiva. Node.js va apilando cada llamada en la pila de llamadas (*call stack*) hasta llegar a `null`. Cuando empieza a devolverse, las llamadas salen en orden LIFO (la última en entrar es la primera en salir), así que se imprime primero el último nodo y al final la cabeza.
+
+### ¿Qué pasó con 100.000 nodos?
+Al ejecutar `tamanioRecursivo()` sobre una lista de 100.000 atenciones ocurrió:
+`RangeError: Maximum call stack size exceeded`
+
+Esto pasa porque cada llamada recursiva ocupa espacio en la pila de llamadas (`O(n)` en memoria). Con 100.000 nodos pendientes de resolverse al mismo tiempo, la pila se desborda. En cambio, la versión iterativa solo lee `this.tamanio` (`O(1)`).
+
+### Tabla comparativa: tiempo y memoria
+
+| Operación | Tiempo iterativo | Memoria iterativa | Tiempo recursivo | Memoria recursiva |
+| :--- | :---: | :---: | :---: | :---: |
+| Tamaño | `O(1)` | `O(1)` | `O(n)` | `O(n)` |
+| Costo total | `O(n)` | `O(1)` | `O(n)` | `O(n)` |
+| Buscar | `O(n)` | `O(1)` | `O(n)` | `O(n)` |
+| Imprimir al revés | `O(n)` *(con arreglo/pila)* | `O(n)` | `O(n)` | `O(n)` |
+
+### Decisión final para el motor
+- **Tamaño:** dejamos la versión **iterativa** (`obtenerTamanio()`), porque es `O(1)` en tiempo y memoria.
+- **Costo total:** dejamos la versión **iterativa**, porque usa `O(1)` en memoria y no corre riesgo de desbordar la pila en historiales largos.
+- **Buscar:** dejamos la versión **iterativa** (`buscar(condicion)`), por la misma razón: no arriesga un `RangeError` si la lista crece mucho.
+- **Imprimir al revés:** puede quedar `imprimirAlReves()` para historiales cortos por ser muy limpia y corta; si en algún momento una mascota tuviera miles de registros, habría que pasarla a una versión iterativa con `Pila`.
+
+
+### 5. `bitacora.md` (resumen final de los 12 MiniRetos)
+Pega al final de `bitacora.md`:
+
+```markdown
+---
+
+## Cierre v1.0 — Resumen de los 12 MiniRetos
+
+| MiniReto | Qué se construyó | Estructura elegida y por qué |
+| :---: | :--- | :--- |
+| 1 | Nodos enlazados manualmente y recorrido inicial. | `Nodo`: base para enlazar atenciones sin arreglos. |
+| 2 | `ListaEnlazada` con `cabeza`, `cola` y `tamanio`. | `ListaEnlazada`: agregar al inicio o final en `O(1)`. |
+| 3 | `buscar`, `insertarDespuesDe` y `eliminar` con casos borde. | `ListaEnlazada`: corrige historiales sin romper enlaces. |
+| 4 | `RegistroClinico` y `reporte.js` (v0.1). | `Map` + `ListaEnlazada`: un historial por mascota. |
+| 5 | `Cola` FIFO y prueba con 100.000 turnos. | `Cola` con nodos: desencolar en `O(1)` vs `shift()` en `O(n)`. |
+| 6 | `Recepcion` con prioridad y simulación. | Dos `Cola`: urgencias primero respetando orden de llegada. |
+| 7 | `Pila` LIFO y `Editor` con deshacer/rehacer. | Dos `Pila`: revertir y reaplicar la última acción en `O(1)`. |
+| 8 | Integración completa v0.2 (`simulacion.js`). | `Cola` + `Pila` + `ListaEnlazada`: flujo real de la clínica. |
+| 9 | Catálogo jerárquico: contar, listar y profundidad. | Recursividad: recorre niveles variables sin ciclos fijos. |
+| 10 | `buscarServicio`, `rutaDeServicio`, `precioPaquete` y rango. | Recursividad con retorno temprano y descuento separado. |
+| 11 | Métodos recursivos en `ListaEnlazada` vs iterativos. | Iterativo como oficial por memoria `O(1)`. |
+| 12 | `demo.js`, `pruebas/todo.js`, reorganización
